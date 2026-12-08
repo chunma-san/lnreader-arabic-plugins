@@ -32,6 +32,8 @@ Plugins keep their original IDs. If you also use the upstream repository, the sa
 
 See [ARABIC_SOURCES.md](ARABIC_SOURCES.md) for the source list and known issues. A source being listed does not mean it currently works. The [Arabic Plugin Health](https://github.com/chunma-san/lnreader-arabic-plugins/actions/workflows/arabic-health.yml) run summaries and `arabic-source-health` artifacts contain the latest check results.
 
+The health report keeps legacy Azora and Novel4Up visible as known outages. Azora's old Madara endpoint redirects to AzoraFly, which has its own plugin. The Novel4Up domain serves unrelated content. The checks still probe both sources so a recovery can be detected.
+
 ## Development
 
 Use Node.js 22 or newer and npm:

@@ -33,20 +33,24 @@ for (const file of files) {
   );
   const output = (run.stdout || '') + (run.stderr || '');
   const table = output.split(/\r?\n/).filter(line => /^\| `/.test(line));
+  const historicallyDown = knownDown.has(file);
+  const failedChecks = table.some(line => /\| ❌ FAIL \|/.test(line));
   const status =
     run.error?.code === 'ETIMEDOUT'
       ? 'INCONCLUSIVE'
       : run.error || !table.length
         ? 'FAIL'
         : run.status !== 0
-          ? 'FAIL'
+          ? historicallyDown && run.status === 1 && failedChecks
+            ? 'KNOWN_DOWN'
+            : 'FAIL'
           : output.includes('Result: ⚠️')
             ? 'INCONCLUSIVE'
             : 'PASS';
   results.push({
     file,
     status,
-    historicallyDown: knownDown.has(file),
+    historicallyDown,
     checks: table,
     error:
       run.error?.message || (!table.length ? output.slice(-2000) : undefined),
@@ -67,7 +71,7 @@ fs.writeFileSync(
 const report = [
   '# Arabic plugin health',
   '',
-  'Live website checks. INCONCLUSIVE means the check could not establish whether the plugin works. Historical down flags are reported separately; all published sources are probed.',
+  'All published sources are probed. KNOWN_DOWN means a source already marked down in source metadata still failed a live check. INCONCLUSIVE means the probe could not establish whether the plugin works. New failures and checker errors fail the workflow.',
   '',
   '| Plugin | Result |',
   '| --- | --- |',

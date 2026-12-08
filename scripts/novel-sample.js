@@ -1,6 +1,6 @@
-export async function loadNovelSample(plugin, candidates, run) {
+export async function loadNovelSample(plugin, candidates, run, limit = 3) {
   let emptyCount = 0;
-  for (const candidate of candidates.slice(0, 3)) {
+  for (const candidate of candidates.slice(0, limit)) {
     const novel = await run(plugin.parseNovel(candidate.path), 'parseNovel');
     if (!novel?.name) throw new Error('Missing novel name');
     let chapters = novel.chapters;

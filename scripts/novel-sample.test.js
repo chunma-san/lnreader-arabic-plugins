@@ -39,6 +39,22 @@ test('fails after three empty novels', async () => {
   );
 });
 
+test('allows a larger sample for a source with several unreleased novels', async () => {
+  const paths = ['one', 'two', 'three', 'four', 'five', 'six', 'seven'];
+  const result = await loadNovelSample(
+    {
+      async parseNovel(path) {
+        return { name: path, chapters: path === 'six' ? [{ path: '/first' }] : [] };
+      },
+    },
+    paths.map(path => ({ path })),
+    run,
+    6,
+  );
+  assert.equal(result.emptyCount, 5);
+  assert.equal(result.novel.name, 'six');
+});
+
 test('loads page one when paginated metadata omits chapters', async () => {
   const result = await loadNovelSample(
     {

@@ -168,8 +168,11 @@ async function runChecks(plugin) {
   steps.push(parseNovelStep);
   let novel;
   try {
-    const sample = await loadNovelSample(plugin, popular, (promise, label) =>
-      withTimeout(promise, STEP_TIMEOUT_MS, label),
+    const sample = await loadNovelSample(
+      plugin,
+      popular,
+      (promise, label) => withTimeout(promise, STEP_TIMEOUT_MS, label),
+      plugin.id === 'hizomanga' ? 8 : undefined,
     );
     novel = sample.novel;
     parseNovelStep.status = 'PASS';
