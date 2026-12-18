@@ -110,10 +110,10 @@
   {
     "id": "novelsparadise",
     "name": "Novels Paradise",
-    "site": "https://novelsparadise.site/",
+    "site": "https://novelsparadise.site/np-light/",
     "lang": "‎العربية",
-    "version": "1.1.12",
-    "url": "https://raw.githubusercontent.com/chunma-san/lnreader-arabic-plugins/plugins/v3.0.0/.js/src/plugins/arabic/NovelsParadise%5Blightnovelwp%5D.js",
+    "version": "1.1.13",
+    "url": "https://raw.githubusercontent.com/chunma-san/lnreader-arabic-plugins/plugins/v3.0.0/.js/src/plugins/arabic/novelsparadise.js",
     "iconUrl": "https://raw.githubusercontent.com/chunma-san/lnreader-arabic-plugins/plugins/v3.0.0/public/static/multisrc/lightnovelwp/novelsparadise/icon.png"
   },
   {
