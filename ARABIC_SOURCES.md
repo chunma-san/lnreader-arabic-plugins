@@ -15,7 +15,7 @@ This inventory includes the maintained Arabic sources and their current versions
 | [Mamlakat Al Riwayat](https://mknov.com) | `mknov` | 1.0.0 |
 | [Maktabat Al Khayal](https://mtlarabic.com) | `mtlarabic` | 1.0.0 |
 | [Novel4Up](https://novel4up.com/) | `novel4up` | 2.3.0 |
-| [Novels Paradise](https://novelsparadise.site/) | `novelsparadise` | 1.1.12 |
+| [Novels Paradise](https://novelsparadise.site/np-light/) | `novelsparadise` | 1.1.13 |
 | [Olaoe.cyou](https://olaoe.cyou/) | `olaoe` | 2.3.0 |
 | [Rewayah Fans](https://rewayahfans.net/) | `rewayahfans` | 1.0.0 |
 | [Rewayat Club](https://rewayat.club/) | `rewayatclub` | 1.0.3 |
