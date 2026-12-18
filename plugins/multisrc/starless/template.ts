@@ -215,22 +215,22 @@ export class StarlessPlugin implements Plugin.PagePlugin {
     novelPath: string,
   ): Promise<Plugin.SourceNovel & { totalPages: number }> {
     const $ = await this.page(this.resolveUrl(novelPath));
-    const name = $('h1.kol-series-editorial__title').text().trim();
+    const name = $('h1.kol-series-editorial__title, h1.kol-series-dossier__title').text().trim();
     if (!name) throw new Error('Could not find the novel title');
     const index = this.chapterIndex($);
     if (this.indexes.size >= 5) this.indexes.clear();
     this.indexes.set(novelPath, index);
     const summary = $(
-      '.kol-series-editorial__synopsis-dialog-body [itemprop="description"]',
+      '.kol-series-editorial__synopsis-dialog-body [itemprop="description"], .kol-series-dossier__prose',
     ).first();
     summary.find('script, style, .shola-widget, .code-block').remove();
-    const status = $('.kol-series-editorial__status').first().text();
+    const status = $('.kol-series-editorial__status, .kol-series-dossier__ledger-status').first().text();
     return {
       name,
       path: novelPath,
       cover: this.cover(
         $(
-          '.kol-series-editorial__cover img, img.wp-post-image, [itemprop="image"] img',
+          '.kol-series-editorial__cover img, .kol-series-dossier__cover img, img.wp-post-image, [itemprop="image"] img',
         ).first(),
         224,
       ),
@@ -239,7 +239,7 @@ export class StarlessPlugin implements Plugin.PagePlugin {
         .first()
         .text()
         .trim(),
-      genres: $('.kol-series-editorial__genres a')
+      genres: $('.kol-series-editorial__genres a, .kol-series-dossier__genres a')
         .map((_, element) => $(element).text())
         .get()
         .join(', '),
