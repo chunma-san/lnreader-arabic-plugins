@@ -63,3 +63,9 @@ This fork is independent of LNReader and the content providers. The [source blac
 ## Source health update (2026-11-16)
 
 Added the reviewed upstream EightysixAR source. HizoManga now retains embedded chapters when its chapter endpoint returns an error page. Health checks distinguish CAPTCHA and rate limits from scraper or setup failures and still probe historically unavailable sources. Live testing still found a chapterless HizoManga sample and an empty Seanovel API response; build success does not establish site availability.
+
+<!-- owner-license:start -->
+## Owner license
+
+[MITNC-1.0](LICENSE-MITNC) applies only to eligible contributions by [chunma-san](https://github.com/chunma-san). See [LICENSING.md](LICENSING.md) for scope, third-party notices and earlier grants.
+<!-- owner-license:end -->
